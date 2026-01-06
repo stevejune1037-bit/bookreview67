@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+            max-width: 80%;
+        }
+        #errorMsg { color: #d9534f; }
+        #successMsg { color: #28a745; }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อนเรียบร้อยแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // โครงสร้าง Flex Message ที่แก้ไขแล้ว
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                type: "carousel",
+                contents: [
+                    {
+                        type: "bubble",
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            paddingAll: "none",
+                            contents: [
+                                {
+                                    type: "image",
+                                    url: "https://img5.pic.in.th/file/secure-sv1/PORT.png",
+                                    size: "full",
+                                    aspectMode: "cover",
+                                    aspectRatio: "2.3:3",
+                                    action: {
+                                        type: "uri",
+                                        uri: "https://liff.line.me/2008786321-mmTlJOAz"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img2.pic.in.th/pic/-Book-reveiw.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                uri: "https://vt.tiktok.com/ZSPGnnWjL/"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "ชื่อหนังสือ : ทำเงิน 1,000,000 ง่าย ๆ ด้วย Tiktok Shop",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#ffffff",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : วีรากร บัวเขียว",
+                                    size: "sm",
+                                    color: "#eeeeee",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img5.pic.in.th/file/secure-sv1/-Book-reveiw-1.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                uri: "https://youtube.com/shorts/Ud6lWo0HYSQ?si=t-ZusfQtdkHmklO6"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "ชื่อหนังสือ : มองมุมใหม่ พลังใจเข้มแข็ง",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#ffffff",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : ศุภณัฐ ม่วงน้อย",
+                                    size: "sm",
+                                    color: "#eeeeee",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img2.pic.in.th/pic/Book-reveiw.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            action: {
+                                type: "uri",
+                                uri: "https://vt.tiktok.com/ZSPGWU5Wy/"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "ชื่อหนังสือ : สรุปย่อ ฟิสิกส์มหาวิทยาลัย เล่ม 4",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#ffffff",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "แนะนำโดย : อุกกฤษ วงทองอนุรักษ์",
+                                    size: "sm",
+                                    color: "#eeeeee",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            try {
+                // เปลี่ยนเป็น LIFF ID ของคุณ
+                await liff.init({ liffId: "2008786321-mmTlJOAz" });
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    alert("กรุณาเปิดลิงก์นี้ในแอป LINE เพื่อใช้งานการแชร์");
+                    return;
+                }
+
+                const result = await liff.shareTargetPicker([flexMessage]);
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error(err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาด: ${err.message}`;
+                displayMessage('errorMsg');
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
